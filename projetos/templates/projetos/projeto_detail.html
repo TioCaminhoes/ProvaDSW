@@ -65,6 +65,6 @@
     <!-- Os botões Editar e Excluir só devem aparecer para o autor do projeto -->
     <div class="acoes">
         <a class="botao" href="{% url 'projetos:editar' projeto.pk %}">Editar</a>
-        <a class="botao perigo" href="#">Excluir</a>
+        <a class="botao perigo" href="{% url 'projetos:excluir' projeto.pk %}">Excluir</a>
     </div>
 {% endblock %}
