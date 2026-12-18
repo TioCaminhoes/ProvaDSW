@@ -117,20 +117,6 @@
                             <td>{{ f.DELETE }}</td>
                         </tr>
                     {% endfor %}
-                    {% for f in formset %}
-                        <tr>
-                            <td>
-                                {{ f.id }}
-                                {{ f.nome }}
-                                {{ f.nome.errors }}
-                            </td>
-                            <td>
-                                {{ f.matricula }}
-                                {{ f.matricula.errors }}
-                            </td>
-                            <td>{{ f.DELETE }}</td>
-                        </tr>
-                    {% endfor %}
                 </tbody>
             </table>
         </div>

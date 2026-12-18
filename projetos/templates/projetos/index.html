@@ -27,7 +27,7 @@
                     Quando o projeto não tiver banner, manter o bloco abaixo.
                 -->
                 {% if projeto.banners %}
-                    <div class="banner"><img src="{{ projeto.banners.url }}" alt="{{ projeto.titulo }}"></div>
+                    <div class="banner"><img src="{{ projeto.banners.url }}" alt="{{ projeto.titulo }}" width="225" height="200"></div>
                 {% else %}
                 <div class="banner sem-imagem">Projeto sem banner</div>
                 {% endif %}

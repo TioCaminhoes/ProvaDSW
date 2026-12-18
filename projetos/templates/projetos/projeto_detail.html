@@ -16,6 +16,11 @@
         dentro de <div class="detalhe-banner">, SOMENTE se o projeto tiver banner.
         A imagem deve usar a classe "banner".
     -->
+    <div class="detalhe-banner">
+        {% if projeto.banners %}
+            <img class="banner" src="{{ projeto.banners.url }}" alt="{{ projeto.titulo }}">
+        {% endif %}
+    </div>
 
     <dl class="numeros ficha">
         <div>

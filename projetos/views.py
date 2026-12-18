@@ -14,12 +14,12 @@ class AuthorRequiredMixin:
         return super().dispatch(request, *args, **kwargs)
 
 class IntegranteFormSetMixin:
-    
+
     def get_formset(self):
         if self.request.method == 'POST':
             return IntegranteFormSet(self.request.POST, instance=self.object)
         else:
-            return IntegranteFormSet(instance=self.object) 
+            return IntegranteFormSet(instance=self.object)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -31,13 +31,15 @@ class IntegranteFormSetMixin:
 
     def form_valid(self, form):
         context = self.get_context_data()
-        integrante_formset = context['formset']
-        if not integrante_formset.is_valid():
+        formset = context['formset']
+        if not formset.is_valid():
             return self.form_invalid(form)
         with transaction.atomic():
+            form.instance.autor = self.request.user
             self.object = form.save()
-            integrante_formset.instance = self.object
-            integrante_formset.save() 
+            if formset.is_valid():
+                formset.instance = self.object
+                formset.save()
         return super().form_valid(form)
 
 class ProjetoListView(ListView):
@@ -62,6 +64,14 @@ class ProjetoCreateView(IntegranteFormSetMixin, LoginRequiredMixin, CreateView):
         form.instance.autor = self.request.user
         return super().form_valid(form)
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.request.POST:
+            context['formset'] = IntegranteFormSet(self.request.POST)
+        else:
+            context['formset'] = IntegranteFormSet()
+        return context
+
 class ProjetoUpdateView(AuthorRequiredMixin, IntegranteFormSetMixin, LoginRequiredMixin, UpdateView):
     model = Projeto
     template_name = "projetos/projeto_form.html"
@@ -70,7 +80,7 @@ class ProjetoUpdateView(AuthorRequiredMixin, IntegranteFormSetMixin, LoginRequir
     def get_success_url(self):
         return reverse_lazy("projetos:detalhe", kwargs={"pk": self.object.pk})
 
-class ProjetoDeleteView(AuthorRequiredMixin, IntegranteFormSetMixin, LoginRequiredMixin, DeleteView):
+class ProjetoDeleteView(AuthorRequiredMixin, LoginRequiredMixin, DeleteView):
     model = Projeto
     template_name = "projetos/projeto_confirm_delete.html"
     success_url = reverse_lazy("projetos:index")
