@@ -72,7 +72,7 @@ class ProjetoCreateView(IntegranteFormSetMixin, LoginRequiredMixin, CreateView):
             context['formset'] = IntegranteFormSet()
         return context
 
-class ProjetoUpdateView(AuthorRequiredMixin, IntegranteFormSetMixin, LoginRequiredMixin, UpdateView):
+class ProjetoUpdateView(LoginRequiredMixin, AuthorRequiredMixin, IntegranteFormSetMixin, UpdateView):
     model = Projeto
     template_name = "projetos/projeto_form.html"
     form_class = ProjetoForm
@@ -80,7 +80,7 @@ class ProjetoUpdateView(AuthorRequiredMixin, IntegranteFormSetMixin, LoginRequir
     def get_success_url(self):
         return reverse_lazy("projetos:detalhe", kwargs={"pk": self.object.pk})
 
-class ProjetoDeleteView(AuthorRequiredMixin, LoginRequiredMixin, DeleteView):
+class ProjetoDeleteView(LoginRequiredMixin, AuthorRequiredMixin, DeleteView):
     model = Projeto
     template_name = "projetos/projeto_confirm_delete.html"
     success_url = reverse_lazy("projetos:index")

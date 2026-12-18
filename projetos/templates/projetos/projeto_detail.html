@@ -63,8 +63,10 @@
     </div>
 
     <!-- Os botões Editar e Excluir só devem aparecer para o autor do projeto -->
+     {% if user.is_authenticated and user == projeto.autor %}
     <div class="acoes">
         <a class="botao" href="{% url 'projetos:editar' projeto.pk %}">Editar</a>
         <a class="botao perigo" href="{% url 'projetos:excluir' projeto.pk %}">Excluir</a>
     </div>
+    {% endif %}
 {% endblock %}

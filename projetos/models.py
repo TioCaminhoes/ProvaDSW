@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-from django.core.validators import MinLengthValidator, MaxLengthValidator, MaxValueValidator, MinValueValidator
+from django.core.validators import MinLengthValidator, MaxLengthValidator, MaxValueValidator, MinValueValidator, FileExtensionValidator
 from .validators import validate_resumo_length, validar_tamanho_arquivo
 
 
@@ -26,7 +26,7 @@ class Projeto(models.Model):
         null=True,
         editable=False,
     )
-    banners = models.ImageField("banners", upload_to="banners/", blank=True, null=True, validators=[validar_tamanho_arquivo])
+    banners = models.ImageField("banners", upload_to="banners/", blank=True, null=True, validators=[validar_tamanho_arquivo, FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])])
 
     class Meta:
         ordering = ["titulo"]
